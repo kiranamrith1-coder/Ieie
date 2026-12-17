@@ -1,4 +1,5 @@
 
+
 name: Build Android APK
 
 on:
@@ -9,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Download project
+      - name: Checkout
         uses: actions/checkout@v4
 
       - name: Setup Java
@@ -18,22 +19,27 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Build APK
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: Create Flutter project
+        run: flutter create --platforms=android app
+
+      - name: Copy Dart code
+        run: cp main.dart app/lib/main.dart
+
+      - name: Build Android APK
+        working-directory: app
         run: |
-          GRADLE_FILE=$(find . -name gradlew -type f | head -n 1)
-          if [ -z "$GRADLE_FILE" ]; then
-            echo "gradlew not found"
-            exit 1
-          fi
-          PROJECT_DIR=$(dirname "$GRADLE_FILE")
-          cd "$PROJECT_DIR"
-          chmod +x gradlew
-          ./gradlew assembleDebug
+          flutter pub get
+          flutter build apk --release
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: MyAndroidApp
-          path: '**/build/outputs/apk/debug/*.apk'
-          if-no-files-found: error
+          name: My-Android-APK
+          path: app/build/app/outputs/flutter-apk/app-release.apk
+
           
