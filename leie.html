@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background: #000;
+  overflow: hidden;
+}
+
+#side {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 45px;
+  height: 100%;
+  overflow: hidden;
+}
+
+#moving {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  color: white;
+  font-size: 24px;
+  font-weight: bold;
+  white-space: nowrap;
+
+  writing-mode: vertical-rl;
+  transform: translateX(-50%) rotate(180deg);
+
+  animation: scroll 8s linear infinite;
+}
+
+@keyframes scroll {
+  0% {
+    top: -250px;
+  }
+  100% {
+    top: 100%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="side">
+  <div id="moving">
+    New Message{not_app_name} {not_title}
+  </div>
+</div>
+
+</body>
+</html>
